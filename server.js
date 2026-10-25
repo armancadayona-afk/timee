@@ -769,6 +769,39 @@ app.post('/api/admin/worker/timer', requireRole('admin'), (req, res) => {
   res.json({ ok: true, state: safeWorkerState(state) });
 });
 
+// Work with Onthing calls this when a worker submits a task: it returns the time showing on the
+// worker's timer, then resets it to 00:00:00 and leaves it paused until the worker presses Resume.
+// Body: { workerId }. Reply: { ok, capturedMs, state }
+app.post('/api/admin/worker/capture-and-reset', requireRole('admin'), (req, res) => {
+  const state = states.get(req.body?.workerId);
+  if (!state) return res.status(404).json({ ok: false, error: 'Unknown worker' });
+
+  clearDisconnectTimer(state);
+  const capturedMs = Math.max(0, Math.round(timerState.elapsed(state)));
+
+  // Close the current shift record with the captured time
+  const record = workSessions.find(item => item.id === state.sessionId && item.endedAt === null);
+  if (record) {
+    record.endedAt = Date.now();
+    record.durationMs = capturedMs;
+    record.reason = 'task-submitted';
+  }
+
+  // Open a fresh shift at zero, paused, so Resume continues this new shift
+  state.sessionId = null;
+  startShift(state);
+  state.startedAt = null;
+  state.accumulatedMs = 0;
+  state.status = 'PAUSED';
+
+  persistState();
+  persistSessions();
+  broadcastStates();
+  if (state.socketId) io.to(state.socketId).emit('timer-updated', safeWorkerState(state));
+
+  res.json({ ok: true, capturedMs, state: safeWorkerState(state) });
+});
+
 // Work with Onthing pushes each worker's current task here so it shows next to their timer.
 // Body: { tasks: [{ workerId, title, status }] } where title null clears it and status is "in_progress" or "paused".
 app.post('/api/admin/worker/current-tasks', requireRole('admin'), (req, res) => {
