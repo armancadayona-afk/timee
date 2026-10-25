@@ -147,6 +147,9 @@
                 <div class="timer-subtext">
                   Status: <strong id="worker-status-text" style="color:var(--pink-primary);">OFFLINE</strong>
                 </div>
+                <div class="timer-subtext">
+                  Task: <strong id="worker-task-text">No task started</strong>
+                </div>
               </div>
 
               <div class="timer-btn-grid" style="display:flex; gap:8px; margin-top:12px;">
@@ -231,6 +234,13 @@
       return [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60].map(x => String(x).padStart(2, '0')).join(':');
     }
 
+    // Current task pushed from Work with Onthing
+    function taskText(w) {
+      const t = w && w.currentTask;
+      if (!t) return 'No task started';
+      return (t.status === 'paused' ? 'Paused: ' : 'Working on: ') + t.title;
+    }
+
     function fmtMoney(amt) { return '$' + (Number(amt) || 0).toFixed(2); }
     function fmtDate(ts) { return ts ? new Date(ts).toLocaleString() : '—'; }
     function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -279,7 +289,7 @@
         const elapsed=w?(Number(w.accumulatedMs)||0)+(w.status==='WORKING'&&w.startedAt?Math.max(0,Date.now()-w.startedAt):0):0;
         const time=document.getElementById(`monitor-time-${i}`),status=document.getElementById(`monitor-worker-status-${i}`);
         if(time)time.textContent=fmt(elapsed);
-        if(status)status.textContent=w?`${w.name} · ${w.status||'UNKNOWN'} · ${w.online?'Online':'Offline'}`:'No worker selected';
+        if(status)status.textContent=w?`${w.name} · ${w.status||'UNKNOWN'} · ${w.online?'Online':'Offline'}${w.currentTask?` · ${taskText(w)}`:''}`:'No worker selected';
       });
     }
 
@@ -423,6 +433,7 @@
       const cameraName = document.getElementById('cam-worker-name');
       if (cameraName) cameraName.textContent = worker.name;
       document.getElementById('worker-status-text').textContent = worker.status + (worker.online ? ' • CONNECTED' : ' • OFFLINE');
+      document.getElementById('worker-task-text').textContent = taskText(worker);
 
       const elapsedMs = (worker.accumulatedMs || 0) + (worker.status === 'WORKING' && worker.startedAt ? Date.now() - worker.startedAt : 0);
       document.getElementById('worker-timer-display').textContent = fmt(elapsedMs);
@@ -549,7 +560,7 @@
         content.innerHTML = `<p>Loading financial overview…</p>`;
         loadAdminEarnings();
       } else if (currentView === 'workers') {
-        content.innerHTML = `<div class="view-cards">${workers.map(w=>`<div class="view-tile"><strong>${escapeHtml(w.name)}</strong><p>${w.online?'🟢 Online':'⚪ Offline'} · ${escapeHtml(w.status)}</p><p>Shift Time: ${fmt((w.accumulatedMs||0)+(w.status==='WORKING'&&w.startedAt?Date.now()-w.startedAt:0))}</p></div>`).join('')}</div>`;
+        content.innerHTML = `<div class="view-cards">${workers.map(w=>`<div class="view-tile"><strong>${escapeHtml(w.name)}</strong><p>${w.online?'🟢 Online':'⚪ Offline'} · ${escapeHtml(w.status)}</p><p>Shift Time: ${fmt((w.accumulatedMs||0)+(w.status==='WORKING'&&w.startedAt?Date.now()-w.startedAt:0))}</p><p>📋 ${escapeHtml(taskText(w))}</p></div>`).join('')}</div>`;
       } else if (currentView === 'devices') {
         content.innerHTML = `<div class="kitty-stats"><div><b>${workers.length}</b><span>Total Devices</span></div><div><b>${workers.filter(w=>w.online).length}</b><span>Online</span></div></div><div class="view-cards">${workers.map(w=>`<div class="view-tile"><strong>📱 ${escapeHtml(w.name)}</strong><p>${w.online?'🟢 Connected & Live Feed Ready':'⚪ Offline'}</p></div>`).join('')}</div>`;
       } else if (currentView === 'chat') {

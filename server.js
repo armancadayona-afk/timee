@@ -152,6 +152,8 @@ function initialWorkerState(user) {
     sessionId: null,
     lastSeenAt: null,
     disconnectTimer: null,
+    // Task the worker is on in Work with Onthing, pushed by its sync: { title, status, updatedAt } or null
+    currentTask: null,
 
     liveMode: LIVE_NONE,
     liveAdminSocketId: null,
@@ -238,6 +240,9 @@ for (const worker of users.filter(user => user.role === 'worker')) {
   if (old && Number.isFinite(Number(old.lastSeenAt))) {
     state.lastSeenAt = Number(old.lastSeenAt);
   }
+  if (old && old.currentTask && typeof old.currentTask.title === 'string') {
+    state.currentTask = old.currentTask;
+  }
   if (old && typeof old.sessionId === 'string' && old.sessionId &&
       workSessions.some(record => record.id === old.sessionId && record.endedAt === null)) {
     state.sessionId = old.sessionId;
@@ -266,7 +271,8 @@ function persistState() {
       sessionId: state.sessionId,
       status: state.status,
       startedAt: state.startedAt,
-      accumulatedMs: state.accumulatedMs
+      accumulatedMs: state.accumulatedMs,
+      currentTask: state.currentTask || null
     };
   }
   writeJsonAtomic(STATE_FILE, output);
@@ -319,7 +325,8 @@ function safeWorkerState(state) {
     accumulatedMs: state.accumulatedMs,
     lastSeenAt: state.lastSeenAt,
     liveMode: state.liveMode,
-    liveRequestedAt: state.liveRequestedAt
+    liveRequestedAt: state.liveRequestedAt,
+    currentTask: state.currentTask || null
   };
 }
 
@@ -760,6 +767,29 @@ app.post('/api/admin/worker/timer', requireRole('admin'), (req, res) => {
   }
 
   res.json({ ok: true, state: safeWorkerState(state) });
+});
+
+// Work with Onthing pushes each worker's current task here so it shows next to their timer.
+// Body: { tasks: [{ workerId, title, status }] } where title null clears it and status is "in_progress" or "paused".
+app.post('/api/admin/worker/current-tasks', requireRole('admin'), (req, res) => {
+  const list = Array.isArray(req.body?.tasks) ? req.body.tasks.slice(0, 50) : null;
+  if (!list) return res.status(400).json({ ok: false, error: 'tasks must be a list' });
+
+  const updated = [];
+  for (const item of list) {
+    const state = states.get(item?.workerId);
+    if (!state) continue;
+    const title = typeof item.title === 'string' ? item.title.trim().slice(0, 200) : '';
+    state.currentTask = title
+      ? { title, status: item.status === 'paused' ? 'paused' : 'in_progress', updatedAt: Date.now() }
+      : null;
+    updated.push(state.id);
+    if (state.socketId) io.to(state.socketId).emit('timer-updated', safeWorkerState(state));
+  }
+
+  persistState();
+  broadcastStates();
+  res.json({ ok: true, updated });
 });
 
 app.get('/api/rtc-config', requireAuth, (_req, res) => {

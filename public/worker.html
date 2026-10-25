@@ -97,6 +97,7 @@
         <h2>Good Day, <span class="worker-name">Worker</span>!</h2>
         <div class="big-timer" id="timer">00:00:00</div>
         <div class="time-labels"><span>Hours</span><span>Minutes</span><span>Seconds</span></div>
+        <div id="current-task" style="margin:14px auto 0;max-width:330px;padding:10px 14px;border:1px solid #ffd5e3;background:#fffafb;border-radius:14px;font-size:13px;color:#795d78">📋 <span id="current-task-label">Current task</span>: <b id="current-task-title" style="color:#20132e">No task started</b></div>
       </div>
       <div class="timer-actions">
         <button id="pause-btn" disabled>Ⅱ PAUSE</button>
@@ -336,6 +337,10 @@ async function api(path, body, method) {
 function render() {
   document.getElementById('pause-btn').disabled = !state || state.status !== 'WORKING';
   document.getElementById('resume-btn').disabled = !state || state.status === 'WORKING';
+  // Current task comes from Work with Onthing
+  const task = state && state.currentTask;
+  document.getElementById('current-task-label').textContent = !task ? 'Current task' : task.status === 'paused' ? 'Paused task' : 'Working on';
+  document.getElementById('current-task-title').textContent = task ? task.title : 'No task started';
 }
 
 function tick() {
