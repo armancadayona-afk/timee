@@ -2,28 +2,29 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#193443;background:#eff2ef;font:15px/1.5 system-ui,sans-serif}header,nav,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{padding:14px 4%;background:#102f38;color:white;justify-content:space-between}.brand{font-size:20px;letter-spacing:-.7px;font-weight:720;display:flex;align-items:center;gap:9px}.brand span{color:#97d6c3;font-weight:400}nav{background:#fff;padding:0 4%;gap:20px;border-bottom:1px solid #d3dfdb}button,.btn,a{cursor:pointer;border-radius:7px;border:1px solid #c9d8d4;padding:9px 13px;font:600 13px system-ui;background:#fff;color:#164b48;text-decoration:none;text-align:center}button:hover,.btn:hover,a:hover{filter:brightness(.94)}button:disabled{opacity:.5}nav button{border:0;border-radius:0;border-bottom:3px solid transparent;padding:14px 4px;color:#617471}nav .active{color:#056a5d;border-color:#056a5d}.solid{background:#077264;border-color:#077264;color:white}header button,header .btn{background:#20444b;color:white;border-color:#406065}header .solid{background:#9de1c8;color:#083f36}main{max-width:1540px;margin:auto;padding:24px 4%}#split{display:grid;grid-template-columns:minmax(325px,36%) 1fr;gap:26px;align-items:start}.card,details{border-radius:12px;background:white;border:1px solid #d6e0dc;padding:18px;margin-bottom:12px;min-width:0}summary{font-weight:700;cursor:pointer}h1,h2,h3,p{margin:0 0 12px}h2{font:normal 30px Georgia}label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}input,textarea,select{width:100%;font:inherit;font-weight:400;color:#193443;padding:10px;border:1px solid #cddbd6;border-radius:6px;margin:4px 0;background:#fcfdfc;accent-color:#067264}input[type=file]{font-size:13px}textarea{resize:vertical}small,.muted{color:#526c6e;font-size:13px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two>*{min-width:0}.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;color:#42736b}#preview{position:sticky;top:14px;min-width:0}iframe{width:100%;border:0;border-radius:10px;height:calc(100vh - 190px);min-height:520px;background:white;box-shadow:0 8px 28px #18333512}.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0}.tiles img{width:100%;height:108px;object-fit:cover;border-radius:7px;background:#e5efeb}.tiles button{padding:6px 9px}.tiles label{margin:0}.tiles input{width:auto}#notice{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);padding:14px;background:#163f42;color:white;z-index:5;border-radius:12px;max-width:94%;width:max-content}#notice:empty,[hidden]{display:none!important}.tools{max-width:980px;margin:auto}.tools .card{padding:24px}video{width:100%;max-height:280px;background:#182f36}details small{display:block;margin:9px 0}.space{margin-top:14px}#mobile{display:none}#counts{color:#097060}
 @media(max-width:850px){#split{display:block}#preview{position:static}#mobile{display:block}nav{gap:0;justify-content:space-between}nav button{font-size:12px}header .row{gap:5px}header button,header .btn{padding:9px;font-size:12px}.tools .two{grid-template-columns:1fr}main{padding:17px 3%}input,textarea,select{font-size:16px}iframe{height:80vh}.brand{font-size:18px}}
-</style>
+#classicFrame{height:85vh}.channel,.hit{border-bottom:1px solid #dae5e2;padding:9px 0}.channel input{width:auto}.channel a{margin-right:auto;overflow-wrap:anywhere}.hit{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}.hit>div:first-child{flex:1;min-width:min(290px,100%)}#map{height:360px;position:relative;overflow:hidden;background:#cddbd6}.pin{transform:translate(-50%,-50%);background:#08695f;color:white;font-weight:bold;border-radius:50%;border:2px solid white;text-align:center;line-height:28px;width:32px;box-shadow:0 1px 4px #0006}.pin:first-of-type{background:#a04517}#classic{width:100%}body:has(#classic:not([hidden])) header .row{display:none}</style>
 <header><div class="brand"><svg width="30" height="33" viewBox="0 0 32 34" fill="none" stroke="#a2e4cb" stroke-width="2"><path d="M2 31V12L16 2l14 10v19H2ZM9 31V14l7-5 7 5v17M16 18v13"/></svg>BostonRental <span>Studio</span></div><div class="row"><button id="fresh">New</button><label class="btn" style="margin:0">Open project<input hidden id="open" type="file" accept=".json"></label><button id="save">Save project</button><button class="solid" id="export">Save HTML ↓</button></div></header>
 <nav><button class="active">Brochure</button><button>Rental JSON</button><button>Photo Capture</button><button>Channel Tours</button></nav>
 <main>
+<div id="classic" hidden><div class="row"><button id="backModern">Back to web editor</button><small>Use the editor’s own save controls before leaving. Local drafts in this editor last only for this tab.</small></div><iframe id="classicFrame" title="Desktop Brochure Maker" sandbox="allow-scripts allow-forms allow-downloads allow-modals allow-popups" allow="fullscreen"></iframe></div>
 <section id="split"><div><div class="bar">Listing editor <button id="mobile">View brochure ↓</button></div>
-<details open><summary>Property details</summary><label>Street address<input id="address" placeholder="Street, unit, city, state and ZIP"></label><div class="two"><label>Monthly rent ($)<input id="price" type="number" min="0"></label><label>Available<input id="date" type="date"></label></div><div class="two"><label>Bedrooms<input id="beds" type="number" min="0" placeholder="0 for studio"></label><label>Bathrooms<input id="baths" type="number" step=".5" min="0"></label></div><label>Floor area (sq ft)<input id="area" type="number" min="0"></label><label>Description<textarea rows="4" id="desc" placeholder="What makes this apartment stand out?"></textarea></label><label>Amenities<textarea id="features" placeholder="One per line or separated by commas"></textarea></label></details>
+<div class="card"><h3>Desktop Brochure Maker</h3><label class="btn solid" style="display:inline-block;margin:0">Load Windows editor<input hidden type="file" id="classicFile" accept=".exe,.html,.htm"></label> <button id="resume" hidden>Resume</button><small style="display:block;margin-top:8px">Choose your own BostonRentalStudio.exe or brochure.html. Reads the embedded HTML locally. Only use trusted files.</small></div><details open><summary>Property details</summary><label>Street address<input id="address" placeholder="Street, unit, city, state and ZIP"></label><div class="two"><label>Monthly rent ($)<input id="price" type="number" min="0"></label><label>Available<input id="date" type="date"></label></div><div class="two"><label>Bedrooms<input id="beds" type="number" min="0" placeholder="0 for studio"></label><label>Bathrooms<input id="baths" type="number" step=".5" min="0"></label></div><label>Floor area (sq ft)<input id="area" type="number" min="0"></label><label>Description<textarea rows="4" id="desc" placeholder="What makes this apartment stand out?"></textarea></label><label>Amenities<textarea id="features" placeholder="One per line or separated by commas"></textarea></label></details>
 <details open id="photos"><summary>Unit photos · <span id="counts">0</span></summary><div class="row space"><label style="margin:0" class="btn solid">+ Add more photos<input hidden id="files" type="file" multiple accept="image/*"></label><button id="capture">Photo Capture</button></div><small>First photo becomes the cover. Use the arrows to rearrange photos.</small><div id="gallery" class="tiles"></div></details>
 <details id="walk" open><summary>Video walkthrough</summary><label>Conversion before upload<select id="resolution"><option value="">Keep original</option><option value="1280x720">1280 × 720 · HD</option><option value="854x480">854 × 480 · Compact</option><option value="1920x1080">1920 × 1080 · Full HD</option><option value="720x1280">720 × 1280 · Portrait</option><option value="1080x1920">1080 × 1920 · Portrait</option><option value="1080x1080">1080 × 1080 · Square</option></select></label><select id="quality" aria-label="Compression"><option value="1.55">Balanced</option><option value=".85">Smaller file</option><option value="2.8">Higher quality</option></select><input type="file" id="movie" accept="video/mp4,video/webm,video/quicktime"><small id="progress">Keep this page visible during conversion. WebM recording requires a compatible browser.</small><button id="stop" hidden>Cancel</button><video hidden controls playsinline id="player"></video><div class="row"><button id="frame">Capture frame</button><button id="remove">Remove video</button></div><label>Or link to a video<input id="link" type="url" placeholder="https://…"></label><label>Display width <span id="w"></span><input type="range" id="width" min="30" max="100" value="100"></label><label>Display height <span id="h"></span><input type="range" id="height" min="140" max="900" step="10" value="500"></label><label>Caption<input id="caption"></label></details>
-<details><summary>Floor plan &amp; location</summary><input type="file" id="plan" accept="image/*"><button id="delplan">Remove floor plan</button><label>Dimensions and notes<textarea id="notes"></textarea></label><label>Location and commute<textarea id="location"></textarea></label></details>
+<details><summary>Floor plan &amp; location</summary><input type="file" id="plan" accept="image/*"><button id="adjust">Adjust floor plan</button> <button id="delplan">Remove floor plan</button><label>Dimensions and notes<textarea id="notes"></textarea></label><label>Location and commute<textarea id="location"></textarea></label></details>
 <details><summary>Contact &amp; design</summary><label>Name / company<input id="contact"></label><label>Phone<input id="phone"></label><label>Email<input id="email"></label><label>Application URL<input id="apply"></label><label>Listing URL<input id="url"></label><label>Theme<select id="theme"><option>Harbor</option><option>Brownstone</option><option>Minimal</option></select></label></details>
 <small>Use Save project to keep an editable copy. Open it on another device to continue. No automatic cloud sync.</small></div>
 <div id="preview"><div class="bar">Live brochure <div class="row"><button id="print">Print / PDF</button><button id="full">Full preview</button></div></div><iframe title="Brochure preview" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-modals"></iframe></div></section>
 <section hidden class="tools"><div class="card"><h2>Rental JSON</h2><p>Paste listing text or import listing JSON. Check the extracted details before applying them.</p><label>Listing URL<input id="source"></label><div class="two"><div><label>Listing text<textarea id="raw" rows="13"></textarea></label><button id="extract">Extract details</button></div><div><label>Editable JSON<textarea id="json" rows="13"></textarea></label><input id="jsonfile" type="file" accept=".json"><div class="row"><button id="use" class="solid">Apply to brochure</button><button id="getjson">Download JSON</button></div></div></div></div></section>
 <section hidden class="tools"><div class="card"><h2>Photo Capture</h2><p>Paste direct image links or import a photo list from Apartments.com, Zillow, Homes.com, Trulia, Spot Easy or Compass.</p><label>Photo links or capture JSON<textarea id="links" rows="5" placeholder="One HTTPS image link per line"></textarea></label><input id="list" type="file" accept=".json,.txt"><div class="row"><button id="review">Review photos</button><button id="all">Select / clear all</button><button id="add" class="solid">Add selected to brochure</button></div><div id="choices" class="tiles"></div><small>Linked photos need internet access. Upload your own files for an offline brochure.</small></div><div class="card"><h3>Capture from a listing page</h3><p>Desktop browsers require the BostonRental capture userscript and Tampermonkey. Install the script, open a listing gallery, select Capture photos and Save JSON. Import that file above.</p><button id="script">Download capture userscript</button></div></section>
-<section hidden class="tools"><div class="card"><h2>Channel Tours</h2><p>Search YouTube by address or street. Each search opens in a new tab. Paste a matching video into the brochure.</p><label>Address or keyword<input id="query"></label><label>Channel handles, one per line<textarea id="handles" rows="5"></textarea></label><div class="row space" id="results"></div><label>Selected tour URL<input id="tour"></label><button class="solid" id="attach">Use this tour</button></div></section>
+<section hidden class="tools"><div class="card"><h2>Channel Tours</h2><p>Search your selected profiles together. Open a profile name for the original YouTube page.</p><label>Street address, unit or keyword<input id="query" maxlength="160"></label><div class="row"><button class="solid" id="run">Search videos</button><button id="countsBtn">Refresh counts</button><button id="selectAll">Select all</button></div><details class="space"><summary>Edit channel handles</summary><textarea id="handles" rows="5" aria-label="Channels"></textarea></details><div class="bar">Channels · Videos · Search status</div><div id="results"></div><h3 class="space">Matching videos</h3><div class="row"><button id="sort">Street A–Z</button><button id="copyAll">Copy all links</button></div><p class="space" id="feedback" role="status"></p><label>Starting address<input id="startAt"></label><button id="rank">Map &amp; nearest</button><p><small>Map sends addresses to the US Census geocoder through Render. Include the city and state for addresses outside Boston.</small></p><div hidden id="mapTools"><div class="row"><button id="zin">Zoom in</button><button id="zout">Zoom out</button><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div><div id="map"></div></div><div id="hits"></div><label>Selected tour URL<input id="tour"></label><button class="solid" id="attach">Use this tour</button></div></section>
 </main><div id="notice" role="status"></div><script>'use strict';
 const $=id=>document.getElementById(id),val=id=>$(id).value.trim(),preview=document.querySelector('iframe'),fields='address price date beds baths area desc features link width height caption notes location contact phone email apply url theme'.split(' '),progress=$('progress');
 let photos=[],video='',floor='',dirty=false,timer,raf,busy=0;
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 function url(x){try{const a=new URL(x);return a.protocol==='https:'&&!a.username&&!a.password?a.href:''}catch{return ''}}
 function notify(t){$('notice').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('notice').textContent='',5000)}
-function tab(n){document.querySelectorAll('main>section').forEach((s,i)=>s.hidden=n!==i);document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===n));if(n===3&&!val('query')){$('query').value=val('address');channels()}window.scrollTo(0,0)}
+function tab(n){$('classic').hidden=true;document.querySelectorAll('main>section').forEach((s,i)=>s.hidden=n!==i);document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===n));if(n===3&&!val('query')){$('query').value=val('address');channels()}window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>tab(i));
 $('capture').onclick=()=>tab(2);$('mobile').onclick=()=>$('preview').scrollIntoView();
 function download(name,content,type='application/json'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
@@ -178,12 +179,148 @@ function review(){let list=[];try{list=urls(JSON.parse(val('links')))}catch{list
  $('choices').replaceChildren();for(const u of new Set(list)){const l=document.createElement('label'),i=new Image,c=document.createElement('input');c.type='checkbox';c.checked=true;c.value=u;i.src=u;i.alt='Check image URL';l.append(i,c,' Include');$('choices').append(l)}if(!list.length)notify('No HTTPS photo links found.')}
 $('list').onchange=async e=>{if(e.target.files[0]){$('links').value=await e.target.files[0].text();review()}};
 $('review').onclick=review;$('all').onclick=()=>{const boxes=[...$('choices').querySelectorAll('input')],on=!boxes.every(b=>b.checked);boxes.forEach(b=>b.checked=on)};
-$('add').onclick=()=>{const a=[...$('choices').querySelectorAll(':checked')].map(c=>c.value);if(!a.length)return notify('Select photos first.');append(a);tab(0);$('photos').open=true;$('photos').scrollIntoView()};
+$('add').onclick=()=>{const a=[...$('choices').querySelectorAll(':checked')].map(c=>c.value);if(!a.length)return notify('Select photos first.');if(!$('resume').hidden){tab(0);$('resume').onclick();$('classicFrame').contentWindow.postMessage({photos:a},'*');notify('Sent photo links to the desktop editor.');return}append(a);tab(0);$('photos').open=true;$('photos').scrollIntoView()};
 $('script').onclick=()=>download('BostonRental-Photos.user.js',captureScript,'text/javascript');
 $('handles').value='@vishome0910\n@phoenixrealty3569\n@sergcloud5713\n@milliondollarhomesboston\n@gibsonsothebysrealty';
-function channels(){const q=encodeURIComponent(val('query'));$('results').replaceChildren();
- for(const h of ['',...val('handles').split(/\s+/).filter(t=>/^@?[\w.-]+$/.test(t))]){
- const a=document.createElement('a');a.target='_blank';a.rel='noopener noreferrer';a.textContent=h||'All YouTube';a.href='https://www.youtube.com/'+(h?'@'+h.replace(/^@/,'')+'/search?query=':'results?search_query=')+q;$('results').append(a)}}
-$('query').oninput=$('handles').oninput=channels;
-$('attach').onclick=()=>{const u=url(val('tour'));if(!u)return notify('Paste a valid HTTPS tour link.');if(video&&!confirm('Replace the uploaded video with this link?'))return;setVideo('');$('link').value=u;change();tab(0);$('walk').open=true;$('walk').scrollIntoView()};
+let hits=[],profiles={},searching=false,selected=null,originPoint=null,zoom=13;
+function handles(){return [...new Set(val('handles').split(/\s+/).map(x=>x.replace(/^https?:\/\/(?:www\.)?youtube\.com\/@|^@/,'').split('/')[0]).filter(x=>/^[\w.-]{1,60}$/.test(x)))]}
+function channels(){
+ $('results').innerHTML=handles().map(h=>{
+ const p=profiles[h]??={enabled:true,count:'—',state:'Ready'};
+ return '<div class="row channel"><input type="checkbox" aria-label="Include '+h+'" data-h="'+h+'" '+(p.enabled?'checked':'')+'><a href="https://www.youtube.com/@'+h+'/search?query='+encodeURIComponent(val('query'))+'" target="_blank" rel="noopener">@'+h+'</a><span>'+esc(p.count)+'</span><small>'+esc(p.state)+'</small></div>'
+ }).join('');
+ $('results').querySelectorAll('input').forEach(c=>c.onchange=()=>profiles[c.dataset.h].enabled=c.checked);
+}
+async function lookup(p){const res=await fetch('https://bostonrental-studio-tours.onrender.com/lookup?'+new URLSearchParams(p),{signal:AbortSignal.timeout(65000)});if(!res.ok)throw Error();return res.json()}
+function street(s){
+ const m=s.replaceAll('_',' ').match(/\b(\d{1,6}[a-z]?(?:-\d+)?)\s+((?:[\w.'-]+\s+){1,5}?(?:st|street|ave|av|avenue|rd|road|sq|square|dr|drive|lane|ln|court|ct|place|pl|way|boulevard|blvd|parkway|pkwy|terrace|ter|park|circle|cir|broadway|highway|hwy|row|plaza|mall|wharf|hill|alley|aly|path)|broadway|fenway|the fenway|riverway|the strand)\b/i);
+ return m?{key:m[2].toLowerCase().replaceAll('.','').replace(/\b(st|rd|av|ave|pl|sq|dr|ln|ct)$/g,x=>({st:'street',rd:'road',av:'avenue',ave:'avenue',pl:'place',sq:'square',dr:'drive',ln:'lane',ct:'court'})[x])+' '+m[1].padStart(6,'0'),address:m[0]}:{key:'~'+s,address:''};
+}
+function link(v){return 'https://www.youtube.com/watch?v='+v.id}
+function drawHits(){
+ $('hits').innerHTML=hits.map((v,i)=>'<div class="hit"><div><b>'+esc(v.title)+'</b><br><small>@'+esc(v.h)+' · '+(Number.isFinite(v.distance)?'#'+(i+1)+' · '+v.distance.toFixed(2)+' miles':'')+'</small><input aria-label="Video address" data-i="'+i+'" placeholder="Enter address for ranking" value="'+esc(v.address)+'"></div><div class="row"><a href="'+link(v)+'" target="_blank" rel="noopener">Open video</a><button data-copy="'+i+'">Copy link</button><button data-use="'+i+'">Use tour</button></div></div>').join('');
+ $('hits').querySelectorAll('input').forEach(e=>e.oninput=()=>{const v=hits[e.dataset.i];v.address=e.value;delete v.distance;delete v.point});
+ $('hits').querySelectorAll('[data-copy]').forEach(e=>e.onclick=()=>copyLinks(link(hits[e.dataset.copy])));
+ $('hits').querySelectorAll('[data-use]').forEach(e=>e.onclick=()=>{$('tour').value=link(hits[e.dataset.use]);$('attach').click()});
+}
+async function copyLinks(s){if(!s)return notify('Search first.');try{await navigator.clipboard.writeText(s);notify('Copied')}catch{prompt('Copy links',s)}}
+function az(){hits.sort((a,b)=>a.key<b.key?-1:a.key>b.key?1:a.id.localeCompare(b.id));drawHits()}
+async function run(counts){
+ if(searching)return;
+ const q=counts?'':val('query'),hs=handles().filter(h=>profiles[h]?.enabled);
+ if(!counts&&!q)return notify('Type an address or keyword.');
+ if(!hs.length)return notify('Select at least one channel.');
+ searching=true;
+ if(!counts){hits=[];drawHits();$('mapTools').hidden=true;$('startAt').value=q}
+ $('feedback').textContent='Checking channels… The first request can take a minute.';
+ const ids=new Set();
+ await Promise.all(hs.map(async h=>{
+ const p=profiles[h];p.state='Loading…';channels();
+ try{
+ const d=await lookup({h,q});if(d.count)p.count=d.count;
+ p.state=counts?(d.count?'Updated':'No count'):d.videos.length?d.videos.length+' returned':'Check online';
+ if(q)for(const v of d.videos){if(!/^[\w-]{11}$/.test(v.id)||ids.has(v.id))continue;ids.add(v.id);hits.push({...v,h,...street(v.title)})}
+ }catch{p.state='Check online'}
+ channels();if(q)az();
+ }));
+ searching=false;$('feedback').textContent=counts?'Counts checked. Previous counts stay visible when unavailable.':hits.length+' unique results. Open a channel name to check YouTube directly if results are unavailable.';
+}
+function miles(a,b){const k=Math.PI/180;return 7917.5226*Math.asin(Math.sqrt(Math.min(1,Math.sin((a.y-b.y)*k/2)**2+Math.cos(a.y*k)*Math.cos(b.y*k)*Math.sin((a.x-b.x)*k/2)**2)))}
+function drawMap(){
+ const map=$('map');map.replaceChildren();if(!originPoint)return;
+ const n=2**zoom,xy=p=>[n*(p.x+180)/360,n*(1-Math.asinh(Math.tan(p.y*Math.PI/180))/Math.PI)/2];
+ const [cx,cy]=xy(originPoint),w=map.clientWidth/2,h=map.clientHeight/2;
+ function place(el,x,y){el.style.cssText='position:absolute;left:'+(w+256*(x-cx))+'px;top:'+(h+256*(y-cy))+'px';map.append(el)}
+ for(let x=Math.floor(cx-w/256);x<=cx+w/256;x++)for(let y=Math.floor(cy-h/256);y<=cy+h/256;y++){const im=new Image();im.referrerPolicy='strict-origin';im.src='https://tile.openstreetmap.org/'+zoom+'/'+x+'/'+y+'.png';place(im,x,y)}
+ [originPoint,...hits.map(v=>v.point)].forEach((p,i)=>{if(!p)return;const pin=document.createElement('span');pin.className='pin';pin.title=p.name;pin.textContent=i||'A';place(pin,...xy(p))})
+}
+async function geo(address){if(!address.trim())return;const a=address.includes(',')?address:address+', Boston, MA';try{const p=await lookup({address:a});if(Number.isFinite(p.x)&&Number.isFinite(p.y))return p}catch{}}
+$('rank').onclick=async()=>{
+ if(!hits.length||!val('startAt'))return notify('Search for videos and enter a starting address first.');
+ $('rank').disabled=true;$('feedback').textContent='Matching addresses…';
+ try{originPoint=await geo(val('startAt'));if(!originPoint){$('feedback').textContent='No unique starting address found. Include the city and state.';return}
+ for(const v of hits){v.point=await geo(v.address);v.distance=v.point?miles(originPoint,v.point):Infinity}
+ hits.sort((a,b)=>a.distance-b.distance);drawHits();$('mapTools').hidden=false;zoom=13;drawMap();$('feedback').textContent='Straight-line miles · '+hits.filter(v=>v.point).length+' matched. Edit unmatched addresses and run again.';
+ }finally{$('rank').disabled=false}
+};
+$('zin').onclick=()=>{zoom=Math.min(18,zoom+1);drawMap()};$('zout').onclick=()=>{zoom=Math.max(3,zoom-1);drawMap()};
+$('copyAll').onclick=()=>copyLinks(hits.map(link).join('\n'));$('sort').onclick=az;
+$('run').onclick=()=>run(false);$('countsBtn').onclick=()=>run(true);
+$('query').onkeydown=e=>{if(e.key==='Enter')run(false)};
+$('query').oninput=channels;$('handles').oninput=()=>{channels();try{localStorage.setItem('brChannels',val('handles'))}catch{}};
+try{$('handles').value=localStorage.getItem('brChannels')||val('handles')}catch{}
+$('selectAll').onclick=()=>{handles().forEach(h=>profiles[h].enabled=true);channels()};
+function fitPlan(file,done){
+ const dialog=document.createElement('dialog');
+ dialog.style.cssText='width:min(780px,94vw);max-height:94vh;border:1px solid #abc;border-radius:14px;color:#173c44;padding:16px;z-index:2147483647;font:15px system-ui;background:white';
+ dialog.innerHTML='<form style="display:block" method="dialog"><strong>Adjust floor plan</strong><p style="margin:6px 0">Drag to position. Zooming in crops the edges. White space stays in the saved image.</p><canvas style="display:block;width:100%;height:46vh;background:#e8efed;touch-action:none;cursor:move;object-fit:contain"></canvas><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center"><label>Zoom <output>100%</output><input type="range" min="30" max="350" value="100" style="display:block;width:150px"></label><select style="width:auto" aria-label="Frame shape"><option value="0">Fit original</option><option value="1.7777777778">16:9</option><option value="1.333333">4:3</option><option value="1">Square</option><option value=".75">Portrait</option></select><button type="button">↶ 90°</button><button type="button">↷ 90°</button><button type="button">Reset</button><button>Cancel</button><button type="button" style="background:#06695f;color:white">Apply image</button></div></form>';
+ const c=dialog.querySelector('canvas'),ctx=c.getContext('2d'),z=dialog.querySelector('input'),ratio=dialog.querySelector('select'),[left,right,reset,cancel,ok]=dialog.querySelectorAll('button'),im=new Image();
+ let angle=0,x=0,y=0,drag;
+ function draw(){
+ const sw=angle%180?im.height:im.width,sh=angle%180?im.width:im.height,r=+ratio.value||sw/sh;
+ const max=Math.min(2600,Math.max(sw,sh,1200));
+ c.width=Math.max(1,Math.round(max*Math.min(r,1)));c.height=Math.max(1,Math.round(max/Math.max(r,1)));
+ const scale=Math.min(c.width/sw,c.height/sh)*z.value/100;
+ ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.save();ctx.translate(c.width*(.5+x),c.height*(.5+y));ctx.rotate(angle*Math.PI/180);ctx.scale(scale,scale);ctx.drawImage(im,-im.width/2,-im.height/2);ctx.restore();dialog.querySelector('output').value=z.value+'%';
+ }
+ function center(){x=y=0;draw()}
+ left.onclick=()=>{angle-=90;center()};right.onclick=()=>{angle+=90;center()};reset.onclick=()=>{angle=0;z.value=100;ratio.value=0;center()};ratio.onchange=center;z.oninput=draw;
+ c.onpointerdown=e=>{drag=[e.clientX,e.clientY,x,y];c.setPointerCapture(e.pointerId)};
+ c.onpointermove=e=>{if(!drag)return;const r=c.getBoundingClientRect(),s=Math.min(r.width/c.width,r.height/c.height);x=Math.max(-.95,Math.min(.95,drag[2]+(e.clientX-drag[0])/s/c.width));y=Math.max(-.95,Math.min(.95,drag[3]+(e.clientY-drag[1])/s/c.height));draw()};
+ c.onpointerup=c.onpointercancel=()=>drag=null;
+ ok.onclick=()=>{done(c.toDataURL('image/jpeg',.95));dialog.close()};
+ dialog.onclose=()=>dialog.remove();
+ im.onload=()=>{document.body.append(dialog);dialog.showModal();draw()};
+ im.onerror=()=>alert('Choose a readable floor plan image.');im.src=file;
+}
+function extractEditor(bytes){
+ const decode=new TextDecoder('utf-8'),view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+ const whole=decode.decode(bytes);
+ if(!whole.startsWith('MZ')&&/^\s*<(?:!doctype html|html)/i.test(whole)&&/brochure maker/i.test(whole))return whole;
+ for(let i=4;i<bytes.length-16;i++){
+ if(bytes[i]!==60)continue;
+ if(!/^<(?:!doctype html|html)/i.test(decode.decode(bytes.subarray(i,i+16))))continue;
+ for(let skip=0;skip<128&&skip<=i-4;skip++){
+ const start=i-skip,n=view.getUint32(start-4,true);
+ if(n<30000||start+n>bytes.length)continue;
+ const text=decode.decode(bytes.subarray(start,start+n));
+ if(/^\s*<(?:!doctype html|html)/i.test(text)&&/brochure maker/i.test(text)&&/save html/i.test(text)&&/<\/html>\s*$/i.test(text))return text;
+ }}
+ throw Error('Editor not found. Choose the installed brochure.html instead.');
+}
+function desktopBridge(){
+ const memory=new Map();
+ try{localStorage.getItem('test')}catch{
+ Object.defineProperty(window,'localStorage',{value:{getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,String(v)),removeItem:k=>memory.delete(k),clear:()=>memory.clear()}})}
+ window.addEventListener('DOMContentLoaded',()=>{
+ const tools=document.createElement('div');tools.style.cssText='position:fixed;z-index:2147483600;bottom:12px;left:10px;padding:5px;background:white;border-radius:9px;color:#17453d;box-shadow:0 2px 12px #0002';
+ tools.innerHTML='<button type="button" style="color:white;background:#126454;padding:9px;border-radius:6px">Adjust floor plan</button><input type="file" hidden accept="image/*">';
+ const f=tools.querySelector('input');tools.querySelector('button').onclick=()=>f.click();
+ f.onchange=()=>{const file=f.files[0];if(!file)return;const r=new FileReader();r.onload=()=>fitPlan(r.result,data=>{
+ const a=document.createElement('a');a.download='Adjusted-floor-plan.jpg';a.href=data;a.click();
+ const target=[...document.querySelectorAll('input[type=file]')].find(el=>/floor|plan/i.test(el.id+' '+el.name+' '+el.getAttribute('onchange')));
+ if(target){const raw=atob(data.split(',')[1]);const d=new DataTransfer();d.items.add(new File([Uint8Array.from(raw,x=>x.charCodeAt(0))],a.download,{type:'image/jpeg'}));target.files=d.files;target.dispatchEvent(new Event('change',{bubbles:true}))}
+ else alert('Choose Adjusted-floor-plan.jpg in the Floor Plan section.');
+ });r.readAsDataURL(file);f.value='';};
+ document.body.append(tools);
+ window.addEventListener('message',e=>{if(e.source!==parent)return;const d=e.data;
+ if(d?.photos&&typeof window.brAddPhotos==='function')window.brAddPhotos(d.photos);
+ if(d?.tour){const input=[...document.querySelectorAll('input')].find(i=>/video[_-]?(url|link|src)|youtube.*vimeo/i.test([i.id,i.name,i.placeholder,i.dataset.field,i.dataset.bind].join(' ')));if(input){input.value=d.tour;input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}))}}
+ });
+ });
+}
+function launchEditor(html){
+ if(!/brochure maker/i.test(html))throw Error('Choose BostonRentalStudio.exe or brochure.html.');
+ const injection='<script>'+fitPlan.toString()+';('+desktopBridge.toString()+')();<\/script>';
+ $('classicFrame').srcdoc=html.replace(/<head\b[^>]*>/i,t=>t+injection);
+ $('resume').hidden=false;$('resume').onclick();
+}
+$('classicFile').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;
+ const html=extractEditor(new Uint8Array(await file.arrayBuffer()));launchEditor(html);
+ }catch(err){notify(err.message)}finally{e.target.value=''}};
+$('resume').onclick=()=>{$('classic').hidden=false;$('split').hidden=true;window.scrollTo(0,0)};
+$('backModern').onclick=()=>{$('classic').hidden=true;$('split').hidden=false};
+$('plan').onchange=async e=>{const f=e.target.files[0];if(!f)return;const src=await read(f);e.target.value='';fitPlan(src,data=>{floor=data;change();notify('Floor plan added')})};
+$('adjust').onclick=()=>floor?fitPlan(floor,data=>{floor=data;change()}):$('plan').click();
+$('attach').onclick=()=>{const u=url(val('tour'));if(!u)return notify('Paste a valid HTTPS tour link.');if(!$('resume').hidden){tab(0);$('resume').onclick();$('classicFrame').contentWindow.postMessage({tour:u},'*');notify('Check the video field in the desktop editor.');return}if(video&&!confirm('Replace the uploaded video with this link?'))return;setVideo('');$('link').value=u;change();tab(0);$('walk').open=true;$('walk').scrollIntoView()};
 channels();render();</script></html>
